@@ -2,6 +2,15 @@
 
 Team **Gray Metrics** (Team code: **AM26-0675**) · Aethermind 2026 · Category: Agriculture (Agro / Agritech) · UN SDG Target **2.4**
 
+## Submission links
+
+| | Link |
+|---|---|
+| Live mockup (Vercel) | https://onkur-steel.vercel.app/ |
+| Pitch video (YouTube, 3 min) | https://youtu.be/eXa9PBHcTyg |
+| Pitch deck / Lean Canvas (PDF, Google Drive) | https://drive.google.com/file/d/1gcLw1YPa5boywLc7Q6ykdMfnxkbHZMpi/view |
+| Source code (GitHub) | https://github.com/reza-05/onkur-agroai |
+
 Onkur is an AI field assistant for smallholder farmers in Bangladesh. It is a web app: no download, no login, in Bangla and English, and completely free for every farmer.
 
 This repository contains **only the static frontend mockup** for the Round 1 preliminary submission, as the Aethermind 2026 rulebook requires. It has **no backend, database, API integration or AI/ML code**. Every result on screen comes from fixed sample data in `frontend/src/services/api.js`, so judges can walk through the full user flow:
