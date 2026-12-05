@@ -154,8 +154,8 @@ body {
 }
 
 .hero-content {
-  max-width: 860px;
-  margin: 0 auto;
+  width: 100%;
+  max-width: 100%;
 }
 
 .hero-badge {
@@ -722,5 +722,17 @@ body {
   .action-row .btn {
     width: 100%;
     justify-content: center;
+  }
+  .price-input-row {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .price-input-row .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .weather-widget {
+    flex-wrap: wrap;
+    gap: 0.75rem;
   }
 }
