@@ -148,17 +148,6 @@ export default function Hero({ language, setActiveTab }) {
       {/* Main Spacious Hero Stage */}
       <div className="hero-stage-content">
         <div className="hero-stage-left">
-          
-          {/* Eyebrow Label */}
-          <div className="hero-eyebrow-pill">
-            <span className="live-dot" />
-            <span className="eyebrow-title font-cinzel">BENGAL AGRI-ESTATE</span>
-            <span className="eyebrow-divider">—</span>
-            <span className="eyebrow-season font-serif-bn">
-              {language === 'bn' ? activeCrop.seasonBn : activeCrop.seasonEn}
-            </span>
-          </div>
-
           {/* Grand Handcrafted Calligraphy */}
           <div className="hero-calligraphy-wrap">
             <img 
@@ -205,7 +194,6 @@ export default function Hero({ language, setActiveTab }) {
         {/* Right Corner: Architectural Crop Focus Stamp */}
         <div className="hero-stage-right-stamp">
           <div className="corner-crop-chip">
-            <div className="corner-crop-meta font-cinzel">CROP IN FOCUS</div>
             <div className="corner-crop-title font-serif-bn">
               {language === 'bn' ? activeCrop.nameBn : activeCrop.nameEn} • {language === 'bn' ? activeCrop.accuracyBn : activeCrop.accuracyEn}
             </div>
@@ -223,7 +211,9 @@ export default function Hero({ language, setActiveTab }) {
           {/* Left Title */}
           <div className="footer-helpline-title">
             <span className="live-ping-dot" />
-            <span className="font-cinzel text-gold text-xs font-bold tracking-wider">TOLL-FREE ASSISTANCE</span>
+            <span className={`${language === 'bn' ? 'font-serif-bn' : 'font-cinzel'} text-gold text-xs font-bold tracking-wider`}>
+              {language === 'bn' ? 'টোল-ফ্রি সহায়তা' : 'TOLL-FREE ASSISTANCE'}
+            </span>
             <span className="divider-dot">•</span>
             <span className="font-serif-bn text-xs text-muted-sub">
               {language === 'bn' ? 'কৃষক সার্বক্ষণিক জরুরি হেল্পলাইন' : '24/7 Farmer Emergency Lines'}
@@ -261,13 +251,29 @@ export default function Hero({ language, setActiveTab }) {
 
           {/* Right Controls */}
           <div className="footer-slide-controls">
-            <span className="slide-counter font-mono">0{currentSlide + 1} / 0{totalSlides}</span>
+            {/* Scroll Down Prompt Button */}
+            <button 
+              type="button" 
+              onClick={() => {
+                const target = document.getElementById('how-it-works');
+                if (target) {
+                  target.scrollIntoView({ behavior: 'smooth' });
+                }
+              }}
+              className="btn-hero-scroll-prompt"
+              title={language === 'bn' ? 'নিচে সচিত্র গাইড দেখুন' : 'Scroll to explore guide'}
+            >
+              <span className="font-serif-bn text-xs">{language === 'bn' ? 'সচিত্র গাইড ও রূপকল্প' : 'Explore Guide'}</span>
+              <span className="scroll-arrow-anim text-xs font-bold text-champagne">↓</span>
+            </button>
+
             <div className="slide-arrow-pair">
               <button 
                 type="button" 
                 onClick={prevSlide} 
                 className="btn-slide-arrow" 
                 aria-label="Previous Slide"
+                title={language === 'bn' ? 'পূর্ববর্তী ফসল' : 'Previous Crop'}
               >
                 <ChevronLeft size={16} />
               </button>
@@ -276,6 +282,7 @@ export default function Hero({ language, setActiveTab }) {
                 onClick={nextSlide} 
                 className="btn-slide-arrow" 
                 aria-label="Next Slide"
+                title={language === 'bn' ? 'পরবর্তী ফসল' : 'Next Crop'}
               >
                 <ChevronRight size={16} />
               </button>

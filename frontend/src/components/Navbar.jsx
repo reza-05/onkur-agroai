@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Home, Mic, Camera, CloudRain, TrendingUp, FileText, Calculator, MessageSquare, Menu, X, MapPin } from 'lucide-react';
+import { Home, Camera, CloudRain, TrendingUp, FileText, Calculator, MessageSquare, MapPin, X } from 'lucide-react';
 import onkurLogo from '../assets/onkur-logo.png';
+import onkurCalligraphy from '../assets/onkur-calligraphy-gold.png';
 
 export default function Navbar({
   language,
@@ -22,105 +23,76 @@ export default function Navbar({
     { id: 'task5', labelBn: 'ডিজিটাল ক্রপ পাসপোর্ট', labelEn: 'Digital Crop Passport', icon: FileText }
   ];
 
-  const handleNavClick = (id) => {
-    setActiveTab(id);
-    setMenuOpen(false);
-  };
-
   const locationDisplay = gpsLocation
-    ? (gpsLocation.areaName || `${gpsLocation.lat?.toFixed(2)}°N, ${gpsLocation.lon?.toFixed(2)}°E`)
-    : (language === 'bn' ? 'মাঠের লোকেশন নির্বাচন' : 'Set Field Location');
+    ? (gpsLocation.areaName || `${gpsLocation.lat?.toFixed(1)}°N, ${gpsLocation.lon?.toFixed(1)}°E`)
+    : (language === 'bn' ? 'বগুড়া • ২৪°C' : 'Bogura • 24°C');
 
   const isHome = activeTab === 'home';
 
-  return (
-    <header className={`navbar ${isHome ? 'navbar-home-corner' : ''}`}>
-      <div className="navbar-top">
-        
-        {/* Brand Logo & Title (Top-Left Corner) */}
-        <div 
-          className="navbar-brand-wrapper" 
-          onClick={() => setActiveTab('home')} 
-          style={{ cursor: 'pointer' }}
-        >
-          <div className="onkur-nav-logo-box">
-            <img src={onkurLogo} alt="অঙ্কুর" className="onkur-nav-logo-img" />
-          </div>
-          <div className="brand-text-block">
-            <div className="brand-title-row">
-              <h1 className="logo-title font-serif-bn">অঙ্কুর</h1>
-              <span className="logo-badge-en font-cinzel">ONKUR</span>
-            </div>
-            <p className="logo-subtitle">
-              {language === 'bn' ? 'সার্বভৌম কৃষি বুদ্ধিমত্তা প্ল্যাটফর্ম' : 'Sovereign Precision Agri-Estate'}
-            </p>
-          </div>
-        </div>
-
-        {/* Middle: Field Location Pill (On non-home or integrated) */}
-        <div className="navbar-center-actions">
-          <button
-            type="button"
-            className="navbar-location-btn"
-            onClick={onOpenGpsModal}
-            title={language === 'bn' ? 'মাঠের জিপিএস বা জেলা নির্বাচন করুন' : 'Select Field GPS / District'}
-          >
-            <MapPin size={13} className="text-emerald location-pin-icon" />
-            <span className="navbar-location-text">{locationDisplay}</span>
-            <span className="location-edit-pill">
-              {gpsLocation ? (language === 'bn' ? 'পরিবর্তন' : 'Edit') : (language === 'bn' ? 'যুক্ত করুন' : 'Add')}
-            </span>
-          </button>
-
+  // ON OTHER TABS (Leaf Scanner, Weather Radar, Price Checker, Fertilizer, Crop Passport):
+  // Render the regular full-width Agro navigation header
+  if (!isHome) {
+    return (
+      <header className="navbar">
+        <div className="navbar-top">
           <div 
-            className="field-ready-badge" 
-            title={language === 'bn' ? 'মাঠ পর্যায়ের অফলাইন ক্যাশ ও স্থানীয় এআই সক্রিয়' : 'Offline local cache and field models active'}
+            className="navbar-brand-wrapper" 
+            onClick={() => setActiveTab('home')} 
+            style={{ cursor: 'pointer' }}
           >
-            <span className="pulse-dot"></span>
-            <span className="field-ready-text">{language === 'bn' ? 'ফিল্ড রেডি' : 'Field Ready'}</span>
+            <div className="onkur-nav-logo-box">
+              <img src={onkurLogo} alt="অঙ্কুর" className="onkur-nav-logo-img" />
+            </div>
+            <div className="brand-text-block">
+              <div className="brand-title-row">
+                <h1 className="logo-title font-serif-bn">অঙ্কুর</h1>
+                <span className="logo-badge-en font-cinzel">ONKUR</span>
+              </div>
+              <p className="logo-subtitle">
+                {language === 'bn' ? 'সার্বভৌম কৃষি বুদ্ধিমত্তা প্ল্যাটফর্ম' : 'Sovereign Precision Agri-Estate'}
+              </p>
+            </div>
+          </div>
+
+          <div className="navbar-center-actions">
+            <button
+              type="button"
+              className="navbar-location-btn"
+              onClick={onOpenGpsModal}
+            >
+              <MapPin size={13} className="text-emerald location-pin-icon" />
+              <span className="navbar-location-text">{locationDisplay}</span>
+              <span className="location-edit-pill">
+                {gpsLocation ? (language === 'bn' ? 'পরিবর্তন' : 'Edit') : (language === 'bn' ? 'যুক্ত করুন' : 'Add')}
+              </span>
+            </button>
+
+            <div className="field-ready-badge">
+              <span className="pulse-dot"></span>
+              <span className="field-ready-text">{language === 'bn' ? 'ফিল্ড রেডি' : 'Field Ready'}</span>
+            </div>
+          </div>
+
+          <div className="navbar-right-actions">
+            <div className="lang-toggle-pill" role="group">
+              <button
+                type="button"
+                className={`lang-pill-btn ${language === 'bn' ? 'active' : ''}`}
+                onClick={() => setLanguage('bn')}
+              >
+                বাং
+              </button>
+              <button
+                type="button"
+                className={`lang-pill-btn ${language === 'en' ? 'active' : ''}`}
+                onClick={() => setLanguage('en')}
+              >
+                EN
+              </button>
+            </div>
           </div>
         </div>
 
-        {/* Right Corner: Language Switcher & Corner Menu Trigger Button */}
-        <div className="navbar-right-actions">
-          {/* Language Toggle Pill */}
-          <div className="lang-toggle-pill" role="group" aria-label="Language Toggle">
-            <button
-              type="button"
-              className={`lang-pill-btn ${language === 'bn' ? 'active' : ''}`}
-              onClick={() => setLanguage('bn')}
-              title="বাংলা ভাষা"
-            >
-              বাং
-            </button>
-            <button
-              type="button"
-              className={`lang-pill-btn ${language === 'en' ? 'active' : ''}`}
-              onClick={() => setLanguage('en')}
-              title="English"
-            >
-              EN
-            </button>
-          </div>
-
-          {/* Corner Menu Button (Always Available & Elegant) */}
-          <button 
-            type="button"
-            className="corner-menu-trigger-btn" 
-            onClick={() => setMenuOpen(true)} 
-            aria-label="Open navigation menu"
-            title={language === 'bn' ? 'মেনু খুলুন' : 'Open Menu'}
-          >
-            <Menu size={18} strokeWidth={2.4} />
-            <span className="corner-menu-text font-serif-bn">
-              {language === 'bn' ? 'মেনু' : 'Menu'}
-            </span>
-          </button>
-        </div>
-      </div>
-
-      {/* Desktop Navigation Tabs (Hidden on Home for pure fullscreen immersion) */}
-      {!isHome && (
         <nav className="navbar-tabs animate-fade-in">
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -137,66 +109,172 @@ export default function Navbar({
             );
           })}
         </nav>
-      )}
+      </header>
+    );
+  }
+
+  // ON HOME SCREEN: Pure Luxury Corner Layout matching Onkur Luxury Prototype!
+  return (
+    <>
+      <header className="onkur-proto-navbar">
+        {/* Top-Left Corner: Framed Monogram + ONKUR ESTATE 2026 */}
+        <div 
+          className="proto-corner-left"
+          onClick={() => setActiveTab('home')}
+          title={language === 'bn' ? 'হোমে ফিরে যান' : 'Go to Home'}
+        >
+          <div className="proto-logo-box">
+            <img src={onkurLogo} alt="অঙ্কুর" className="proto-logo-img" />
+          </div>
+          <div className="proto-brand-col">
+            <div className="proto-brand-title-row">
+              <span className="proto-brand-title font-cinzel">ONKUR</span>
+              <span className="proto-brand-bn font-serif-bn">অঙ্কুর</span>
+            </div>
+            <span className="proto-brand-meta font-mono">ESTATE • 2026</span>
+          </div>
+        </div>
+
+        {/* Top-Right Corner: Location Pill + Language Toggle + Menu Pill */}
+        <div className="proto-corner-right">
+          {/* Pill 1: Location */}
+          <button 
+            type="button"
+            className="proto-pill-btn"
+            onClick={onOpenGpsModal}
+            title={language === 'bn' ? 'মাঠের অবস্থান' : 'Field Location'}
+          >
+            <span className="proto-loc-text font-serif-bn">{locationDisplay}</span>
+          </button>
+
+          {/* Pill 2: Language */}
+          <div className="proto-lang-pill font-mono">
+            <button 
+              type="button"
+              className={`proto-lang-opt ${language === 'bn' ? 'active' : ''}`}
+              onClick={() => setLanguage('bn')}
+            >
+              বাং
+            </button>
+            <span className="proto-lang-sep">/</span>
+            <button 
+              type="button"
+              className={`proto-lang-opt ${language === 'en' ? 'active' : ''}`}
+              onClick={() => setLanguage('en')}
+            >
+              EN
+            </button>
+          </div>
+
+          {/* Pill 3: Corner Menu Trigger Button */}
+          <button 
+            type="button"
+            className="proto-menu-trigger-btn"
+            onClick={() => setMenuOpen(true)}
+            aria-label="Open Navigation Menu"
+          >
+            <div className="proto-burger-lines">
+              <span className="line line-1"></span>
+              <span className="line line-2"></span>
+              <span className="line line-3"></span>
+            </div>
+            <span className="proto-menu-label font-serif-bn font-bold">
+              {language === 'bn' ? 'মেনু' : 'MENU'}
+            </span>
+          </button>
+        </div>
+      </header>
 
       {/* Slide-In Corner Drawer Overlay & Luxury Sidebar */}
       {menuOpen && (
-        <div className="sidebar-overlay animate-fade-in" onClick={() => setMenuOpen(false)} />
+        <div 
+          className="proto-drawer-backdrop" 
+          onClick={() => setMenuOpen(false)} 
+        />
       )}
 
-      <aside className={`sidebar-drawer ${menuOpen ? 'open' : ''}`}>
-        <div className="sidebar-header">
-          <div className="sidebar-brand">
-            <div className="sidebar-logo-box">
-              <img src={onkurLogo} alt="অঙ্কুর" className="w-full h-full object-cover" />
+      <aside className={`proto-corner-drawer ${menuOpen ? 'open' : ''}`} aria-label="Navigation Menu">
+        {/* Drawer Header */}
+        <div className="drawer-header">
+          <div className="drawer-brand-block">
+            <div className="drawer-logo-chip">
+              <img src={onkurLogo} alt="অঙ্কুর" className="drawer-logo-img" />
             </div>
-            <div className="flex flex-col">
-              <span className="sidebar-title font-serif-bn">অঙ্কুর</span>
-              <span className="sidebar-subtitle font-cinzel text-gold">ONKUR ESTATE</span>
+            <div className="drawer-brand-text">
+              <span className="drawer-brand-title font-cinzel">ONKUR ESTATE</span>
+              <span className="drawer-brand-sub font-serif-bn">
+                {language === 'bn' ? 'ন্যাভিগেশন মেনু' : 'Navigation Menu'}
+              </span>
             </div>
           </div>
-          <button className="sidebar-close-btn" onClick={() => setMenuOpen(false)} aria-label="Close menu">
+          <button 
+            type="button" 
+            className="drawer-close-btn"
+            onClick={() => setMenuOpen(false)}
+            aria-label="Close Menu"
+          >
             <X size={18} />
           </button>
         </div>
 
-        <div className="sidebar-location-box">
-          <button
-            type="button"
-            className="navbar-location-btn sidebar-loc-btn"
-            onClick={() => {
-              setMenuOpen(false);
-              onOpenGpsModal();
-            }}
-          >
-            <MapPin size={14} className="text-emerald" />
-            <span className="navbar-location-text">{locationDisplay}</span>
-          </button>
+        {/* Location Info Pill */}
+        <div 
+          className="drawer-location-badge" 
+          onClick={() => { onOpenGpsModal(); setMenuOpen(false); }}
+          title={language === 'bn' ? 'মাঠের অবস্থান পরিবর্তন' : 'Change Field Location'}
+        >
+          <div className="drawer-loc-inner">
+            <span className="live-ping-dot"></span>
+            <span className="font-serif-bn text-xs text-slate-200">{locationDisplay}</span>
+          </div>
+          <span className="font-mono text-xs text-gold">GPS 📍</span>
         </div>
 
-        <div className="sidebar-nav-list">
+        {/* Navigation Links */}
+        <nav className="drawer-nav-list">
           {navItems.map((item, idx) => {
             const Icon = item.icon;
-            const isActive = activeTab === item.id || (item.id === 'aichat' && activeTab === 'task1');
+            const isActive = activeTab === item.id;
             return (
               <button
                 key={item.id}
-                className={`sidebar-nav-btn ${isActive ? 'active' : ''}`}
-                onClick={() => handleNavClick(item.id)}
+                type="button"
+                className={`drawer-nav-item ${isActive ? 'active' : ''}`}
+                onClick={() => {
+                  setActiveTab(item.id);
+                  setMenuOpen(false);
+                }}
               >
-                <span className="sidebar-item-index font-mono">0{idx + 1}</span>
-                <Icon size={18} />
-                <span className="sidebar-item-label font-serif-bn">{language === 'bn' ? item.labelBn : item.labelEn}</span>
+                <div className="drawer-item-left">
+                  <span className="drawer-item-idx font-mono">0{idx + 1}</span>
+                  <div className="drawer-icon-wrap">
+                    <Icon size={17} />
+                  </div>
+                  <span className="drawer-item-label font-serif-bn">
+                    {language === 'bn' ? item.labelBn : item.labelEn}
+                  </span>
+                </div>
+                {isActive && <span className="drawer-active-dot" />}
               </button>
             );
           })}
-        </div>
+        </nav>
 
-        <div className="sidebar-footer-info font-mono">
-          <div className="text-[10px] text-muted">SOVEREIGN AGRI-INTELLIGENCE • 2026</div>
-          <div className="text-[11px] text-gold font-bold">ALLUVIAL DELTA PROTOCOL</div>
+        {/* Drawer Footer */}
+        <div className="drawer-footer">
+          <div className="drawer-helpline-box">
+            <span className="font-serif-bn text-xs text-muted-sub">
+              {language === 'bn' ? 'জরুরি কৃষক হেল্পলাইন:' : 'Farmer Emergency Line:'}
+            </span>
+            <strong className="font-mono text-gold text-sm tracking-wider">
+              16123 ({language === 'bn' ? 'টোল-ফ্রি' : 'Toll-Free'})
+            </strong>
+          </div>
+          <div className="drawer-copyright font-mono">
+            <span>© 2026 ONKUR</span>
+          </div>
         </div>
       </aside>
-    </header>
+    </>
   );
 }
