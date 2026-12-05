@@ -140,9 +140,14 @@ export default function HowItWorks({ language = 'bn', setActiveTab }) {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('in-focus');
+        } else if (entry.boundingClientRect.top > window.innerHeight * 0.75) {
+          entry.target.classList.remove('in-focus');
         }
       });
-    }, { threshold: 0.15 });
+    }, { 
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px' 
+    });
 
     const elements = sectionRef.current?.querySelectorAll('.reveal-focus');
     elements?.forEach((el) => observer.observe(el));
@@ -156,6 +161,11 @@ export default function HowItWorks({ language = 'bn', setActiveTab }) {
       ref={sectionRef} 
       className="how-it-works-section"
     >
+      {/* Sleek Visual Sheet Handle Indicating Bottom-to-Top Layer */}
+      <div className="hiw-sheet-handle-wrap">
+        <div className="hiw-sheet-handle-bar" />
+      </div>
+
       {/* Background Paddy Harvest Image Layer with Backdrop Blur */}
       <div className="hiw-backdrop-layer">
         <img 
@@ -172,17 +182,10 @@ export default function HowItWorks({ language = 'bn', setActiveTab }) {
         
         {/* Section Header (Reveals from Below into Focus) */}
         <div className="reveal-focus hiw-header-block">
-          <div className="hiw-eyebrow-pill">
-            <span>⚡</span>
-            <span className="font-cinzel">3D INTERACTIVE WALKTHROUGH</span>
-          </div>
-
           <h2 className="hiw-main-heading font-serif-bn">
-            {language === 'bn' ? (
-              <>কোন সমস্যার জন্য কোথায় ক্লিক করবেন?<br /><span className="text-gold-gradient">অঙ্কুর অ্যাপের পূর্ণাঙ্গ সচিত্র নির্দেশিকা</span></>
-            ) : (
-              <>Where to Click for Which Problem?<br /><span className="text-gold-gradient">Visual Feature Guide to Onkur App</span></>
-            )}
+            {language === 'bn' 
+              ? 'কোন সমস্যার জন্য কোথায় ক্লিক করবেন?' 
+              : 'Where to Click for Which Problem?'}
           </h2>
 
           <p className="hiw-sub-desc font-serif-bn">
@@ -190,60 +193,6 @@ export default function HowItWorks({ language = 'bn', setActiveTab }) {
               ? 'কার্ডগুলো স্বয়ংক্রিয়ভাবে ডান থেকে বামে স্লাইড হচ্ছে। মাউস রাখলে থামবে, যেকোনো কার্ডে ক্লিক করে সরাসরি ফিচারটিতে প্রবেশ করুন।'
               : 'Cards automatically slide right to left. Hover to pause, click any card to directly open the feature.'}
           </p>
-
-          {/* Controls Bar */}
-          <div className="hiw-controls-row">
-            <button 
-              type="button" 
-              onClick={() => { prevStep(); resetAutoSlideTimer(); }} 
-              className="btn-hiw-nav"
-              aria-label="Previous Step"
-            >
-              ←
-            </button>
-
-            <div className="hiw-indicators-group">
-              {Array.from({ length: totalSteps }).map((_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => goToStep(idx)}
-                  className={`hiw-dot-indicator ${idx === currentStep ? 'active' : ''}`}
-                  aria-label={`Step ${idx + 1}`}
-                />
-              ))}
-            </div>
-
-            <button 
-              type="button" 
-              onClick={() => { nextStep(); resetAutoSlideTimer(); }} 
-              className="btn-hiw-nav"
-              aria-label="Next Step"
-            >
-              →
-            </button>
-
-            <button 
-              type="button" 
-              onClick={toggleAutoSlide} 
-              className="btn-hiw-auto-toggle"
-            >
-              <span>{isAutoSlideActive ? '⏸️' : '▶️'}</span>
-              <span className="font-serif-bn text-xs">
-                {isAutoSlideActive 
-                  ? (language === 'bn' ? 'অটো-স্লাইড চালু' : 'Auto-Slide On') 
-                  : (language === 'bn' ? 'অটো-স্লাইড বন্ধ' : 'Auto-Slide Off')}
-              </span>
-            </button>
-          </div>
-
-          {/* Timer Progress Bar */}
-          <div className="hiw-timer-bar-wrap">
-            <div 
-              key={currentStep} 
-              className={`hiw-timer-bar-fill ${isAutoSlideActive ? 'animating' : ''}`} 
-            />
-          </div>
         </div>
 
         {/* 3D Coverflow Stage (Reveals from Below into Focus) */}
