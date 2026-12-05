@@ -109,3 +109,7 @@ All three of us are Computer Science and Engineering (CSE) students at the Islam
 - The browser's built-in Web Speech API is used for voice input and read-aloud.
 - AI assistance: Claude (Anthropic) was used to help write and edit code and documents for this project.
 - Pitch video: narration is an AI voice made with ElevenLabs text-to-speech; the video was assembled with Claude's help. The video carries the label "Audio / Video generated with AI tools".
+
+## License
+
+MIT: see [LICENSE](LICENSE).
