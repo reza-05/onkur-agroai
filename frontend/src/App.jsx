@@ -5,6 +5,7 @@ import VoiceIntake from './components/VoiceIntake';
 import LeafScanner from './components/LeafScanner';
 import AdvisoryPanel from './components/AdvisoryPanel';
 import PriceChecker from './components/PriceChecker';
+import FertilizerCalculator from './components/FertilizerCalculator';
 import CropPassport from './components/CropPassport';
 import './App.css';
 
@@ -27,22 +28,9 @@ export default function App() {
 
       {/* Main Content Body */}
       <main className="main-layout">
-        {/* Home / Landing Page */}
+        {/* Home Landing Page Hub */}
         {activeTab === 'home' && (
-          <>
-            <Hero language={language} setActiveTab={setActiveTab} />
-
-            {/* Quick Access Task Cards on Landing Page */}
-            <VoiceIntake 
-              language={language} 
-              onIntakeComplete={(data) => setIntakeData(data)} 
-            />
-
-            <LeafScanner 
-              language={language} 
-              onDiagnosisComplete={(data) => setDiagnosisData(data)} 
-            />
-          </>
+          <Hero language={language} setActiveTab={setActiveTab} />
         )}
 
         {/* Task 1: Voice Intake Tab */}
@@ -75,6 +63,13 @@ export default function App() {
             language={language} 
             cropType={diagnosisData?.cropType || intakeData?.crop_type} 
             onPriceCheckComplete={(data) => setPriceData(data)} 
+          />
+        )}
+
+        {/* Fertilizer Calculator Tab */}
+        {activeTab === 'fertilizer' && (
+          <FertilizerCalculator 
+            language={language} 
           />
         )}
 
